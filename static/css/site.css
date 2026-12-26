@@ -254,6 +254,12 @@ nav a {
   color: var(--accent);
 }
 
+.post-card .post-summary {
+  max-width: 70ch;
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+}
+
 .post-card .eyebrow {
   margin-bottom: 0.5rem;
   color: #555;

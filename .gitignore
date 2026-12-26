@@ -1,3 +1,4 @@
 /public/
 /resources/_gen/
 *.WordPress.*.xml
+.hugo_build.lock
