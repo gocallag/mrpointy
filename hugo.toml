@@ -1,0 +1,25 @@
+baseURL = "https://madeforcloud.com/"
+defaultContentLanguage = "en"
+title = "Made For Cloud"
+enableRobotsTXT = true
+
+[languages.en]
+  locale = "en-AU"
+
+[pagination]
+  pagerSize = 10
+
+[services.googleAnalytics]
+  id = "G-XDCFBL5S76"
+
+[permalinks]
+  posts = "/:slug/"
+
+[taxonomies]
+  category = "categories"
+
+[params]
+  description = "Practical notes on Cloud platforms, AI, Linux, automation, and virtualisation."
+
+[markup.goldmark.renderer]
+  unsafe = true

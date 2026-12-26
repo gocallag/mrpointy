@@ -1,0 +1,19 @@
+<aside class="sidebar" aria-label="More from Made For Cloud">
+  <section class="widget" aria-labelledby="recent-posts-heading">
+    <h2 id="recent-posts-heading">Recent Posts</h2>
+    {{ $posts := where site.RegularPages "Section" "posts" }}
+    <ul>
+      {{ range first 6 ($posts.ByDate.Reverse) }}
+        <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+      {{ end }}
+    </ul>
+  </section>
+  <section class="widget" aria-labelledby="categories-heading">
+    <h2 id="categories-heading">Categories</h2>
+    <ul>
+      {{ range first 10 site.Taxonomies.categories.Alphabetical }}
+        <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a></li>
+      {{ end }}
+    </ul>
+  </section>
+</aside>

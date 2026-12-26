@@ -1,0 +1,18 @@
+{{ define "main" }}
+  <section aria-labelledby="latest-heading">
+    <div class="section-heading">
+      <h1 id="latest-heading">Latest articles</h1>
+      <a href="{{ "/posts/" | relURL }}">All articles <span aria-hidden="true">→</span></a>
+    </div>
+    {{ $posts := where site.RegularPages "Section" "posts" }}
+    {{ $paginator := .Paginate ($posts.ByDate.Reverse) }}
+    <div class="post-list">
+      {{ range $paginator.Pages }}
+        {{ partial "post-card.html" . }}
+      {{ else }}
+        <p>No published articles yet.</p>
+      {{ end }}
+    </div>
+    {{ template "_internal/pagination.html" . }}
+  </section>
+{{ end }}

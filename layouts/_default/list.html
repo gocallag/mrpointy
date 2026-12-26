@@ -1,0 +1,25 @@
+{{ define "main" }}
+  <header class="page-heading">
+    <p class="eyebrow">{{ if .Data.Singular }}{{ .Data.Singular }}{{ else }}Made For Cloud{{ end }}</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+  </header>
+  {{ if eq .Kind "taxonomy" }}
+    <ul class="term-list">
+      {{ range .Data.Terms.Alphabetical }}
+        <li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a><span>{{ .Count }}</span></li>
+      {{ end }}
+    </ul>
+  {{ else }}
+    {{ $pages := .Pages.ByDate.Reverse }}
+    {{ $paginator := .Paginate $pages }}
+    <div class="post-list">
+      {{ range $paginator.Pages }}
+        {{ partial "post-card.html" . }}
+      {{ else }}
+        <p>No published articles yet.</p>
+      {{ end }}
+    </div>
+    {{ template "_internal/pagination.html" . }}
+  {{ end }}
+{{ end }}
