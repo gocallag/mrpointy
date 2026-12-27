@@ -319,6 +319,8 @@ nav a {
   justify-content: center;
   gap: 1rem;
   margin-top: 2rem;
+  padding: 0;
+  list-style: none;
 }
 
 .site-footer {
