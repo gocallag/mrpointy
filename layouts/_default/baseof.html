@@ -8,7 +8,7 @@
     <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link rel="stylesheet" href="https://fonts.bunny.net/css?family=Open+Sans:400,400i,700,700i%7CDosis:700&subset=latin&display=fallback">
-    <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+    <link rel="stylesheet" href="{{ "css/site.css" | relURL }}?v={{ readFile "static/css/site.css" | crypto.MD5 }}">
     {{ if and hugo.IsProduction (not hugo.IsServer) }}
       {{ partial "google_analytics.html" . }}
     {{ end }}
@@ -36,7 +36,13 @@
       </div>
     </main>
     <footer class="site-footer">
-      <div class="container">© {{ now.Year }} {{ site.Title }}</div>
+      <div class="container site-footer-inner">
+        <section class="footer-contact" aria-labelledby="footer-contact-heading">
+          <h2 id="footer-contact-heading">Contact</h2>
+          <a rel="me" href="https://bsky.app/profile/gocallag.bksy.social">@gocallag.bksy.social on Bluesky</a>
+        </section>
+        <p class="footer-copyright">© {{ now.Year }} {{ site.Title }}</p>
+      </div>
     </footer>
   </body>
 </html>
