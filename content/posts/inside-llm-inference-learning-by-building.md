@@ -21,7 +21,7 @@ An inference engine turns a model file and a prompt into generated text. At a hi
 1. **Load the model.** Read the GGUF container, metadata, tensor descriptions, and weight data.
 2. **Prepare the prompt.** Convert its text into tokens and look up the corresponding embedding vectors.
 3. **Run the model blocks.** Pass embeddings through the model’s architecture-specific operations to produce activations. TinyStories provides a conventional LLaMA-style transformer example; Escarpment provides a contrasting custom architecture with different processing units.
-4. **Predict the next token.** Convert the final activations into logits, a distribution over the vocabulary.
+4. **Predict the next token.** Produce vocabulary logits, which can be converted into probabilities..
 5. **Choose a token.** Apply sampling rules or a deterministic policy to the distribution.
 6. **Generate repeatedly.** Add the chosen token to the context and repeat the computation to produce more text.
 
@@ -40,7 +40,7 @@ The articles use the following terms:
     <tr><th scope="col">Term</th><th scope="col">Meaning</th></tr>
   </thead>
   <tbody>
-    <tr><th scope="row">Model</th><td>A collection of learned numerical parameters, usually stored as tensors, that encode a language model’s behaviour.</td></tr>
+    <tr><th scope="row">Model</th><td>A collection of learned numerical parameters, usually stored as tensors, that encode a language model’s behaviour. The model also includes the architecture and configuration.</td></tr>
     <tr><th scope="row">Inference</th><td>Running a trained model to produce output; in this series, producing text one token at a time.</td></tr>
     <tr><th scope="row">GGUF</th><td>A binary model container format used by GGML-based runtimes. It combines a header, metadata, tensor descriptors, alignment, and tensor data in one file.</td></tr>
     <tr><th scope="row">Metadata</th><td>Typed descriptive information stored inside GGUF, such as architecture names, dimensions, vocabulary details, and the model’s source configuration.</td></tr>
@@ -57,10 +57,9 @@ The articles use the following terms:
     <tr><th scope="row">Embedding</th><td>A learned vector that represents a token or position in a form suitable for model arithmetic.</td></tr>
     <tr><th scope="row">Transformer</th><td>A neural-network architecture made from repeated blocks that mix information across tokens and transform it through learned operations. Individual model architectures can use different block designs.</td></tr>
     <tr><th scope="row">Model-specific processing unit</th><td>A block or other unit defined by a model architecture. It may combine operations that do not match the standard transformer-block pattern.</td></tr>
-    <tr><th scope="row">RMSNorm</th><td>Root Mean Square normalisation: a layer that scales a vector based on the root mean square of its values, improving numerical stability and constraining activation size.</td></tr>
     <tr><th scope="row">Attention</th><td>An operation that compares token representations and combines information according to relevance. In a causal language model, generated tokens are prevented from attending to future tokens.</td></tr>
     <tr><th scope="row">RoPE</th><td>Rotary Position Embedding: an encoding technique that represents token position by rotating pairs of values, helping the model distinguish and compare positions.</td></tr>
-    <tr><th scope="row">Feed-forward network</th><td>A position-independent set of learned transformations applied to each token representation after attention.</td></tr>
+    <tr><th scope="row">Feed-forward network</th><td>A position-wise set of learned transformations applied to each token representation after attention.</td></tr>
     <tr><th scope="row">Logits</th><td>Raw numeric scores produced for possible next tokens. Logits are not probabilities until a function such as softmax converts them into a distribution.</td></tr>
     <tr><th scope="row">Softmax</th><td>A function that converts logits into positive values that sum to one, allowing them to be interpreted as relative probabilities.</td></tr>
     <tr><th scope="row">Sampling</th><td>Selecting the next token from the model’s probability distribution. Greedy sampling chooses the highest-probability token; stochastic strategies introduce controlled randomness.</td></tr>
@@ -69,8 +68,6 @@ The articles use the following terms:
     <tr><th scope="row">Autoregressive generation</th><td>Repeated next-token prediction, where every chosen token becomes part of the input used to produce the following token.</td></tr>
     <tr><th scope="row">SIMD</th><td>Single Instruction, Multiple Data: CPU instructions that process several values at once. SIMD can accelerate element-wise and linear-algebra operations.</td></tr>
     <tr><th scope="row">Memory bandwidth</th><td>The rate at which data can move between memory and the processor. LLM inference is often limited as much by data movement as by arithmetic throughput.</td></tr>
-    <tr><th scope="row">Profiling</th><td>Measuring implementation behavior, including execution time, memory traffic, and hardware utilisation, to identify actual bottlenecks.</td></tr>
-    <tr><th scope="row">llama.cpp</th><td>An established C/C++ inference runtime for local models. It provides optimised implementations, hardware backends, quantised operations, and many practical model-format and generation features.</td></tr>
   </tbody>
 </table>
 
@@ -79,10 +76,11 @@ The articles use the following terms:
 The series uses two small models for different teaching purposes:
 
 - **TinyStories 15M** is the conventional LLaMA-style reference for explaining transformer blocks. Its pinned GGUF reports six blocks, 288-wide embeddings, a 32,000-token vocabulary, and a 128-token context. [Download `stories15M.gguf`](https://huggingface.co/Arkavo/tinystories-15m/resolve/5b4f9e1c94a559b40911a2c273a31a2dcb8dc5c2/stories15M.gguf) · [Model files](https://huggingface.co/Arkavo/tinystories-15m/tree/5b4f9e1c94a559b40911a2c273a31a2dcb8dc5c2)
-- **EscarpmentLLM-100M base** shows how an architecture can use model-specific processing units. The GGUF metadata identifies a custom `escarpment` architecture with a 512-token context, 512-wide embeddings, and eight blocks. The model card says those blocks are reused twice. The F32 and Q8_0 files are pinned to one revision:
-  - [Base F32 GGUF (402,852,128 bytes)](https://huggingface.co/au-ai-soc/EscarpmentLLM-100M/resolve/9465a1726b2e3e401a062f392bfea8009e06e97d/gguf/EscarpmentLLM-100M-base-F32.gguf)
-  - [Base Q8_0 GGUF (108,513,344 bytes)](https://huggingface.co/au-ai-soc/EscarpmentLLM-100M/resolve/9465a1726b2e3e401a062f392bfea8009e06e97d/gguf/EscarpmentLLM-100M-base-Q8_0.gguf)
-  - [Model card and files](https://huggingface.co/au-ai-soc/EscarpmentLLM-100M/tree/9465a1726b2e3e401a062f392bfea8009e06e97d) · [File checksums](https://huggingface.co/au-ai-soc/EscarpmentLLM-100M/blob/9465a1726b2e3e401a062f392bfea8009e06e97d/checksums.json)
+- **EscarpmentLLM-100M base** shows how an architecture can use model-specific processing units. The GGUF metadata identifies a custom `escarpment` architecture with a 512-token context, 512-wide embeddings, and eight blocks.
+  - [Base F32 GGUF](https://huggingface.co/au-ai-soc/EscarpmentLLM-100M/resolve/9465a1726b2e3e401a062f392bfea8009e06e97d/gguf/EscarpmentLLM-100M-base-F32.gguf)
+  - [Base Q8_0 GGUF](https://huggingface.co/au-ai-soc/EscarpmentLLM-100M/resolve/9465a1726b2e3e401a062f392bfea8009e06e97d/gguf/EscarpmentLLM-100M-base-Q8_0.gguf)
+
+Using two architectures is deliberate. TinyStories gives us a relatively conventional transformer implementation to examine, while Escarpment provides an opportunity to explore what changes when a model's computational structure differs. The goal is not to compare their intelligence or performance, but to understand which parts of an inference engine are universal and which depend on the model architecture.
 
 The series is planned as ten parts:
 
@@ -117,4 +115,4 @@ We’ll start at the beginning: opening a GGUF file and discovering what it cont
 
 ## Series navigation
 
-Next: Part 1 — Inside a GGUF File (comimg soon)
+Next: Part 1 — Inside a GGUF File (coming soon)
