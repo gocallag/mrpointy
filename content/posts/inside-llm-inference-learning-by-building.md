@@ -75,8 +75,8 @@ The articles use the following terms:
 
 The series uses two small models for different teaching purposes:
 
-- **TinyStories 15M** is the conventional LLaMA-style reference for explaining transformer blocks. Its pinned GGUF reports six blocks, 288-wide embeddings, a 32,000-token vocabulary, and a 128-token context. [Download `stories15M.gguf`](https://huggingface.co/Arkavo/tinystories-15m/resolve/5b4f9e1c94a559b40911a2c273a31a2dcb8dc5c2/stories15M.gguf) · [Model files](https://huggingface.co/Arkavo/tinystories-15m/tree/5b4f9e1c94a559b40911a2c273a31a2dcb8dc5c2)
-- **EscarpmentLLM-100M base** shows how an architecture can use model-specific processing units. The GGUF metadata identifies a custom `escarpment` architecture with a 512-token context, 512-wide embeddings, and eight blocks.
+- **TinyStories 15M** is the conventional LLaMA-style reference for explaining transformer blocks. [Download `stories15M.gguf`](https://huggingface.co/Arkavo/tinystories-15m/resolve/5b4f9e1c94a559b40911a2c273a31a2dcb8dc5c2/stories15M.gguf) · [Model files](https://huggingface.co/Arkavo/tinystories-15m/tree/5b4f9e1c94a559b40911a2c273a31a2dcb8dc5c2)
+- **EscarpmentLLM-100M base** shows how an architecture can use model-specific processing units. The GGUF metadata identifies a custom `escarpment` architecture.
   - [Base F32 GGUF](https://huggingface.co/au-ai-soc/EscarpmentLLM-100M/resolve/9465a1726b2e3e401a062f392bfea8009e06e97d/gguf/EscarpmentLLM-100M-base-F32.gguf)
   - [Base Q8_0 GGUF](https://huggingface.co/au-ai-soc/EscarpmentLLM-100M/resolve/9465a1726b2e3e401a062f392bfea8009e06e97d/gguf/EscarpmentLLM-100M-base-Q8_0.gguf)
 
