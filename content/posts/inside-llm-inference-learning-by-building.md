@@ -82,12 +82,12 @@ The series uses two small models for different teaching purposes:
 
 Using two architectures is deliberate. TinyStories gives us a relatively conventional transformer implementation to examine, while Escarpment provides an opportunity to explore what changes when a model's computational structure differs. The goal is not to compare their intelligence or performance, but to understand which parts of an inference engine are universal and which depend on the model architecture.
 
-The series is planned as ten parts:
+The series is planned as eleven parts:
 
 | Part | Article | Technical focus |
 |---|---|---|
 | 1 | Inside a GGUF File | Binary structure, metadata, and tensor descriptors |
-| 2 | From Bytes to Tensors | Memory layout, shapes, F32 values, and tensor bounds |
+<!-- | 2 | From Bytes to Tensors | Memory layout, shapes, F32 values, and tensor bounds |
 | 3 | Understanding Quantisation | Q8_0 blocks and dequantisation |
 | 4 | Building a Tensor Engine in C# | Matrix multiplication, SIMD, and numerical precision |
 | 5 | How Text Becomes Numbers | Tokenisation, vocabulary, and embeddings |
@@ -96,6 +96,7 @@ The series is planned as ten parts:
 | 8 | Making Inference Stateful | Context, KV caching, and autoregressive generation |
 | 9 | Making It Faster | SIMD, memory bandwidth, threading, and profiling |
 | 10 | What llama.cpp Does Differently | Performance comparison and architectural lessons |
+| 11 | Tracing a Prompt End to End | A structured walkthrough of the complete prompt-to-token pipeline | -->
 
 ## How each part will work
 
@@ -115,4 +116,5 @@ We’ll start at the beginning: opening a GGUF file and discovering what it cont
 
 ## Series navigation
 
-Next: Part 1 — Inside a GGUF File (coming soon)
+Next: Coming Soon
+<!-- Next: [Part 1 - Inside a GGUF File](/inside-a-gguf-file/) -->
