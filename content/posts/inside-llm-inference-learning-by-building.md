@@ -1,6 +1,6 @@
 ---
 title: "Inside LLM Inference: Learning by Building"
-date: "2026-12-28T00:00:00Z"
+date: "2026-12-31T00:00:00Z"
 slug: "inside-llm-inference-learning-by-building"
 draft: false
 categories:
